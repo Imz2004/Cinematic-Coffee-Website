@@ -51,19 +51,34 @@
           <div class="spill-art">
             <svg class="spill-illustration" viewBox="0 0 640 740" role="presentation">
               <defs>
-                <linearGradient id="cup-glaze" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#f2e5d4" />
-                  <stop offset=".48" stop-color="#d5b99d" />
-                  <stop offset="1" stop-color="#8f6a50" />
+                <linearGradient id="cup-glaze" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#98765e" />
+                  <stop offset=".11" stop-color="#d7c1aa" />
+                  <stop offset=".34" stop-color="#f0e3d4" />
+                  <stop offset=".58" stop-color="#d9c2aa" />
+                  <stop offset=".84" stop-color="#b39176" />
+                  <stop offset="1" stop-color="#76553f" />
                 </linearGradient>
                 <linearGradient id="cup-handle" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#e7d4be" />
-                  <stop offset="1" stop-color="#987256" />
+                  <stop offset="0" stop-color="#f2e3d1" />
+                  <stop offset=".46" stop-color="#d0b59b" />
+                  <stop offset="1" stop-color="#806047" />
                 </linearGradient>
-                <linearGradient id="coffee-gloss" x1="0" y1="0" x2=".8" y2="1">
-                  <stop offset="0" stop-color="#9a5d34" />
-                  <stop offset=".42" stop-color="#5a2e19" />
-                  <stop offset="1" stop-color="#2a160f" />
+                <linearGradient id="cup-rim" x1="0" y1="0" x2=".2" y2="1">
+                  <stop offset="0" stop-color="#f7eadb" />
+                  <stop offset=".52" stop-color="#c5a78b" />
+                  <stop offset="1" stop-color="#806047" />
+                </linearGradient>
+                <radialGradient id="cup-soft-light" cx=".32" cy=".18" r=".92">
+                  <stop offset="0" stop-color="#fffaf2" stop-opacity=".28" />
+                  <stop offset=".42" stop-color="#fffaf2" stop-opacity=".06" />
+                  <stop offset=".82" stop-color="#5a3826" stop-opacity=".12" />
+                  <stop offset="1" stop-color="#382116" stop-opacity=".31" />
+                </linearGradient>
+                <radialGradient id="coffee-gloss" cx=".36" cy=".2" r=".8">
+                  <stop offset="0" stop-color="#925632" />
+                  <stop offset=".48" stop-color="#572d1b" />
+                  <stop offset="1" stop-color="#21110b" />
                 </linearGradient>
                 <linearGradient id="coffee-stream" x1="0" y1="0" x2="1" y2=".2">
                   <stop offset="0" stop-color="#3b1d12" />
@@ -80,6 +95,14 @@
                     <feMergeNode />
                     <feMergeNode in="SourceGraphic" />
                   </feMerge>
+                </filter>
+                <filter id="ceramic-grain" x="0%" y="0%" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="8" result="grain" />
+                  <feColorMatrix in="grain" type="saturate" values="0" result="mono-grain" />
+                  <feComponentTransfer in="mono-grain" result="soft-grain">
+                    <feFuncA type="table" tableValues="0 .1" />
+                  </feComponentTransfer>
+                  <feBlend in="SourceGraphic" in2="soft-grain" mode="soft-light" />
                 </filter>
                 <clipPath id="spill-reveal-clip" clipPathUnits="userSpaceOnUse">
                   <rect class="spill-reveal-mask" x="0" y="0" width="640" height="0" />
@@ -130,8 +153,9 @@
               </g>
 
               <g class="spill-cup" filter="url(#cup-shadow)">
-                <ellipse cx="198" cy="467" rx="162" ry="25" fill="#c6a98a" />
-                <ellipse cx="198" cy="460" rx="147" ry="19" fill="#ead7c0" />
+                <ellipse cx="198" cy="468" rx="163" ry="25" fill="#4a3022" opacity=".52" />
+                <ellipse cx="198" cy="460" rx="153" ry="20" fill="url(#cup-rim)" />
+                <ellipse cx="198" cy="458" rx="137" ry="13" fill="none" stroke="#f4e5d4" stroke-width="2" opacity=".42" />
                 <path
                   d="M305 174 H342 A46 46 0 0 1 342 266 H304"
                   fill="none"
@@ -145,18 +169,29 @@
                   stroke="#302018"
                   stroke-linecap="round"
                   stroke-width="10"
-                  opacity=".66"
+                  opacity=".54"
                 />
+                <path d="M321 177 H343 A42 42 0 0 1 343 194" fill="none" stroke="#fff0dd" stroke-linecap="round" stroke-width="4" opacity=".42" />
                 <path
-                  d="M56 108 H324 L296 389 C291 439 256 466 190 466 C124 466 89 439 84 389 L56 108Z"
+                  d="M58 108 C96 91 286 91 322 108 L296 385 C291 438 256 465 190 466 C124 465 89 438 84 385 Z"
                   fill="url(#cup-glaze)"
+                  filter="url(#ceramic-grain)"
                   stroke="#f0ddc7"
                   stroke-width="5"
                 />
-                <path d="M74 144 C83 253 91 341 105 391" fill="none" stroke="#fff4e5" stroke-linecap="round" stroke-width="8" opacity=".34" />
-                <ellipse cx="190" cy="108" rx="134" ry="25" fill="#f3e5d3" />
-                <ellipse cx="190" cy="108" rx="118" ry="16" fill="url(#coffee-gloss)" />
-                <path d="M106 103 C139 94 174 94 202 99" fill="none" stroke="#c28a59" stroke-linecap="round" stroke-width="3" opacity=".66" />
+                <path
+                  d="M58 108 C96 91 286 91 322 108 L296 385 C291 438 256 465 190 466 C124 465 89 438 84 385 Z"
+                  fill="url(#cup-soft-light)"
+                />
+                <path d="M76 142 C82 245 91 337 103 381" fill="none" stroke="#fff8ec" stroke-linecap="round" stroke-width="7" opacity=".23" />
+                <path d="M84 160 C91 247 97 310 103 341" fill="none" stroke="#fffaf2" stroke-linecap="round" stroke-width="2" opacity=".36" />
+                <path d="M305 147 C300 241 292 329 283 376" fill="none" stroke="#684832" stroke-linecap="round" stroke-width="6" opacity=".18" />
+                <ellipse cx="190" cy="108" rx="134" ry="25" fill="url(#cup-rim)" stroke="#f7eadb" stroke-width="2" />
+                <ellipse cx="190" cy="108" rx="119" ry="16.5" fill="#27140d" />
+                <ellipse cx="190" cy="107" rx="115" ry="13.5" fill="url(#coffee-gloss)" />
+                <path d="M91 106 C125 96 157 95 185 101 C214 107 239 108 276 98" fill="none" stroke="#b87848" stroke-linecap="round" stroke-width="2.5" opacity=".64" />
+                <path d="M115 111 C141 115 162 114 180 108" fill="none" stroke="#e2b27d" stroke-linecap="round" stroke-width="1.7" opacity=".42" />
+                <ellipse cx="253" cy="102" rx="16" ry="2.4" fill="#d39a61" opacity=".2" />
               </g>
 
               <g class="spill-steam" fill="none" stroke="#e6c6a9" stroke-linecap="round">
