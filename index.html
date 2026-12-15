@@ -46,27 +46,7 @@
     </header>
 
     <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-media" aria-hidden="true">
-          <div class="hero-image"></div>
-          <div class="hero-shade"></div>
-        </div>
-        <div class="hero-content">
-          <p class="eyebrow hero-eyebrow"><span></span> Good coffee. Good mood.</p>
-          <h1 id="hero-title">Coffee <em>Vibes</em></h1>
-          <p class="hero-copy">
-            A cozy space for coffee lovers, dreamers and all who crave a little more warmth.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-light" href="#menu">Explore Our Menu <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <div class="hero-bottom">
-          <a class="scroll-cue" href="#story"><i></i><span>Scroll Down</span></a>
-        </div>
-      </section>
-
-      <section class="coffee-spill" aria-labelledby="spill-title">
+      <section class="hero coffee-spill" aria-labelledby="hero-title">
         <div class="spill-stage" aria-hidden="true">
           <div class="spill-art">
             <svg class="spill-illustration" viewBox="0 0 640 740" role="presentation">
@@ -131,21 +111,23 @@
                 <path class="spill-drop" d="M240 548 C240 548 232 560 232 567 A9 9 0 1 0 250 567 C250 560 240 548 240 548Z" />
               </g>
 
-              <path
-                class="spill-pool"
-                d="M78 686 C104 666 139 673 165 665 C195 656 216 664 235 672 C261 661 292 669 311 684 C286 702 250 706 216 704 C177 713 122 707 78 686Z"
-                fill="url(#coffee-stream)"
-                opacity="0"
-              />
-              <path
-                class="spill-pool-glint"
-                d="M117 686 C143 677 164 679 183 680"
-                fill="none"
-                stroke="#bd8654"
-                stroke-linecap="round"
-                stroke-width="3"
-                opacity="0"
-              />
+              <g transform="translate(0 -80)">
+                <path
+                  class="spill-pool"
+                  d="M78 686 C104 666 139 673 165 665 C195 656 216 664 235 672 C261 661 292 669 311 684 C286 702 250 706 216 704 C177 713 122 707 78 686Z"
+                  fill="url(#coffee-stream)"
+                  opacity="0"
+                />
+                <path
+                  class="spill-pool-glint"
+                  d="M117 686 C143 677 164 679 183 680"
+                  fill="none"
+                  stroke="#bd8654"
+                  stroke-linecap="round"
+                  stroke-width="3"
+                  opacity="0"
+                />
+              </g>
 
               <g class="spill-cup" filter="url(#cup-shadow)">
                 <ellipse cx="198" cy="467" rx="162" ry="25" fill="#c6a98a" />
@@ -178,18 +160,27 @@
               </g>
 
               <g class="spill-steam" fill="none" stroke="#e6c6a9" stroke-linecap="round">
+                <path d="M119 107 C98 87 135 66 114 44 C99 28 112 13 119 -5" />
                 <path d="M147 104 C123 82 164 61 143 39 C129 24 143 11 151 -4" />
                 <path d="M192 91 C214 70 180 53 203 31 C218 16 204 2 201 -13" />
                 <path d="M231 106 C250 86 228 68 247 47 C260 33 250 20 244 9" />
+                <path d="M263 108 C283 88 261 68 281 47 C295 32 284 18 278 4" />
               </g>
             </svg>
           </div>
         </div>
-        <div class="spill-copy">
-          <p class="eyebrow"><span></span> A little coffee for the road</p>
-          <h2 id="spill-title">Let the good<br />things <em>spill.</em></h2>
-          <p>Take a breath. Follow the pour. There’s always time for one more moment.</p>
-          <span class="spill-scroll-note"><span></span> Scroll to pour</span>
+        <div class="hero-content spill-copy">
+          <p class="eyebrow hero-eyebrow"><span></span> Good coffee. Good mood.</p>
+          <h1 id="hero-title">Coffee <em>Vibes</em></h1>
+          <p class="hero-copy">
+            A cozy space for coffee lovers, dreamers and all who crave a little more warmth.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#menu">Explore Our Menu <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <a class="scroll-cue" href="#story"><i></i><span>Scroll Down</span></a>
         </div>
         <svg class="spill-transition-cover" viewBox="0 0 640 740" preserveAspectRatio="none" aria-hidden="true">
           <defs>
@@ -222,7 +213,7 @@
             />
           </g>
         </svg>
-        <span class="spill-index" aria-hidden="true">A MOMENT BETWEEN SIPS <span>—</span> 02</span>
+        <span class="spill-index" aria-hidden="true">A MOMENT. A COFFEE. <span>—</span> 01</span>
       </section>
 
       <section class="story section-pad" id="story">

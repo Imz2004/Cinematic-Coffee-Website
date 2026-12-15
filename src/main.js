@@ -26,11 +26,6 @@ if (!reducedMotion.matches) {
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
-  gsap.to(".hero-image", {
-    yPercent: 12,
-    ease: "none",
-    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
-  });
   gsap.to(".story-image", {
     yPercent: 8,
     ease: "none",
@@ -104,7 +99,12 @@ if (!reducedMotion.matches) {
         0.72
       )
       .to(spillPoolGlint, { opacity: 0.56, duration: 0.12 }, 0.83)
-      .to(spillCopy, { y: -18, autoAlpha: 0, duration: 0.16, ease: "power1.out" }, 0.79)
+      .fromTo(
+        spillCopy,
+        { autoAlpha: 1 },
+        { autoAlpha: 0, duration: 0.16, ease: "power1.out" },
+        0.79
+      )
       .to(spillIndex, { autoAlpha: 0, duration: 0.12 }, 0.82)
       .fromTo(
         spillCurtain,
