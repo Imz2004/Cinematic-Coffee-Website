@@ -47,8 +47,37 @@
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-image" aria-hidden="true"></div>
-        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-media" aria-hidden="true">
+          <div class="hero-image"></div>
+          <div class="hero-shade"></div>
+        </div>
+        <svg class="coffee-spill" viewBox="0 0 420 760" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="coffee-stream" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#54250f" />
+              <stop offset=".48" stop-color="#b66a31" />
+              <stop offset=".7" stop-color="#d28a48" />
+              <stop offset="1" stop-color="#4a210f" />
+            </linearGradient>
+            <radialGradient id="coffee-puddle">
+              <stop offset="0" stop-color="#a55b27" />
+              <stop offset="1" stop-color="#37190d" />
+            </radialGradient>
+            <clipPath id="spill-reveal" clipPathUnits="userSpaceOnUse">
+              <rect class="spill-reveal-rect" x="0" y="0" width="420" height="0" />
+            </clipPath>
+          </defs>
+          <g class="spill-flow" clip-path="url(#spill-reveal)" transform="translate(120 180)">
+            <path class="spill-shadow" d="M190 111 C175 157 199 190 185 239 C172 286 210 325 220 369 C238 424 190 464 222 526 L244 526 C216 466 258 428 237 368 C225 320 198 286 207 243 C219 190 189 157 207 111Z" />
+            <path class="spill-stream" d="M190 111 C175 157 199 190 185 239 C172 286 210 325 220 369 C238 424 190 464 222 526 L244 526 C216 466 258 428 237 368 C225 320 198 286 207 243 C219 190 189 157 207 111Z" />
+            <path class="spill-highlight" d="M190 119 C181 160 204 191 192 239 C181 284 216 326 226 369 C242 424 198 465 229 518 L234 518 C207 466 249 425 232 368 C220 323 189 285 200 241 C213 190 185 160 201 119Z" />
+            <path class="spill-side-drip" d="M231 380 C246 397 263 417 256 440 C248 425 238 409 225 396Z" />
+          </g>
+          <g class="spill-puddle-group" transform="translate(120 180)">
+            <path class="spill-puddle" d="M157 552 C169 541 184 544 197 548 C211 538 226 542 239 548 C255 540 276 543 291 552 C282 560 266 564 251 560 C235 568 218 561 203 564 C185 561 168 561 157 552Z" />
+          </g>
+          <circle class="spill-drop" cx="352" cy="707" r="7" />
+        </svg>
         <div class="hero-content">
           <p class="eyebrow hero-eyebrow"><span></span> Good coffee. Good mood.</p>
           <h1 id="hero-title">Coffee <em>Vibes</em></h1>

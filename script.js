@@ -2,6 +2,36 @@ const header = document.querySelector(".site-header");
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".main-nav");
 const year = document.querySelector("#year");
+const parallaxElements = document.querySelectorAll(
+  ".hero-image, .story-image, .interlude-image, .gallery-item img, .visit-photo img"
+);
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const coffeeSpill = document.querySelector(".coffee-spill");
+const spillRevealRect = coffeeSpill?.querySelector(".spill-reveal-rect");
+const spillFlow = coffeeSpill?.querySelector(".spill-flow");
+const spillPuddleGroup = coffeeSpill?.querySelector(".spill-puddle-group");
+const spillPuddle = coffeeSpill?.querySelector(".spill-puddle");
+const spillDrop = coffeeSpill?.querySelector(".spill-drop");
+
+const updateCoffeeSpill = () => {
+  const progress = reducedMotion.matches ? 1 : Math.min(1, window.scrollY / 460);
+  const spillOffset = window.innerWidth <= 680 ? 230 : 180;
+
+  spillRevealRect?.setAttribute("height", String(340 + 420 * progress));
+  spillFlow?.setAttribute("transform", `translate(120 ${spillOffset})`);
+  spillPuddleGroup?.setAttribute("transform", `translate(120 ${spillOffset})`);
+  if (coffeeSpill) {
+    coffeeSpill.style.setProperty("--spill-progress", progress.toFixed(3));
+    coffeeSpill.style.setProperty("--puddle-opacity", progress > 0.72 ? "1" : "0");
+  }
+  if (spillPuddle) {
+    spillPuddle.style.transform = `scaleX(${Math.max(0, (progress - 0.65) / 0.35)})`;
+  }
+  if (spillDrop) {
+    spillDrop.style.opacity = progress > 0.84 ? "1" : "0";
+    spillDrop.style.transform = `translateY(${(1 - progress) * -16}px)`;
+  }
+};
 
 const updateHeader = () => {
   header.classList.toggle("scrolled", window.scrollY > 24);
@@ -29,6 +59,37 @@ navigation.querySelectorAll("a").forEach((link) => {
 
 if (year) {
   year.textContent = String(new Date().getFullYear());
+}
+
+if (!reducedMotion.matches && parallaxElements.length > 0) {
+  let parallaxFrame = 0;
+
+  const updateParallax = () => {
+    const viewportHeight = window.innerHeight;
+    const movementScale = window.innerWidth <= 680 ? 0.035 : 0.07;
+
+    parallaxElements.forEach((element) => {
+      const bounds = element.getBoundingClientRect();
+      const distanceFromCenter = bounds.top + bounds.height / 2 - viewportHeight / 2;
+      const offset = Math.max(-42, Math.min(42, -distanceFromCenter * movementScale));
+      element.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
+    });
+
+    updateCoffeeSpill();
+    parallaxFrame = 0;
+  };
+
+  const requestParallaxUpdate = () => {
+    if (!parallaxFrame) {
+      parallaxFrame = window.requestAnimationFrame(updateParallax);
+    }
+  };
+
+  updateParallax();
+  window.addEventListener("scroll", requestParallaxUpdate, { passive: true });
+  window.addEventListener("resize", requestParallaxUpdate, { passive: true });
+} else {
+  updateCoffeeSpill();
 }
 
 const revealElements = document.querySelectorAll(".reveal");
