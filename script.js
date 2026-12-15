@@ -3,36 +3,9 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".main-nav");
 const year = document.querySelector("#year");
 const parallaxElements = document.querySelectorAll(
-  ".hero-image, .story-image, .interlude-image, .gallery-item img, .visit-photo img, .coffee-bean"
+  ".hero-image, .story-image, .interlude-image, .gallery-item img, .visit-photo img"
 );
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const coffeeSpill = document.querySelector(".coffee-spill");
-const spillRevealRect = coffeeSpill?.querySelector(".spill-reveal-rect");
-const spillFlow = coffeeSpill?.querySelector(".spill-flow");
-const spillPuddleGroup = coffeeSpill?.querySelector(".spill-puddle-group");
-const spillPuddle = coffeeSpill?.querySelector(".spill-puddle");
-const spillDrop = coffeeSpill?.querySelector(".spill-drop");
-
-const updateCoffeeSpill = () => {
-  const progress = reducedMotion.matches ? 1 : Math.min(1, window.scrollY / 460);
-  const spillOffset = window.innerWidth <= 680 ? 300 : 250;
-
-  spillRevealRect?.setAttribute("height", String(400 + 500 * progress));
-  spillFlow?.setAttribute("transform", `translate(120 ${spillOffset})`);
-  spillPuddleGroup?.setAttribute("transform", `translate(120 ${spillOffset})`);
-  spillDrop?.setAttribute("cy", String(526 + spillOffset));
-  if (coffeeSpill) {
-    coffeeSpill.style.setProperty("--spill-progress", progress.toFixed(3));
-    coffeeSpill.style.setProperty("--puddle-opacity", progress > 0.72 ? "1" : "0");
-  }
-  if (spillPuddle) {
-    spillPuddle.style.transform = `scaleX(${Math.max(0, (progress - 0.65) / 0.35)})`;
-  }
-  if (spillDrop) {
-    spillDrop.style.opacity = progress > 0.84 ? "1" : "0";
-    spillDrop.style.transform = `translateY(${(1 - progress) * -16}px)`;
-  }
-};
 
 const updateHeader = () => {
   header.classList.toggle("scrolled", window.scrollY > 24);
@@ -77,7 +50,6 @@ if (!reducedMotion.matches && parallaxElements.length > 0) {
       element.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
     });
 
-    updateCoffeeSpill();
     parallaxFrame = 0;
   };
 
@@ -90,8 +62,6 @@ if (!reducedMotion.matches && parallaxElements.length > 0) {
   updateParallax();
   window.addEventListener("scroll", requestParallaxUpdate, { passive: true });
   window.addEventListener("resize", requestParallaxUpdate, { passive: true });
-} else {
-  updateCoffeeSpill();
 }
 
 const revealElements = document.querySelectorAll(".reveal");
