@@ -105,51 +105,53 @@
                   <feBlend in="SourceGraphic" in2="soft-grain" mode="soft-light" />
                 </filter>
                 <clipPath id="spill-reveal-clip" clipPathUnits="userSpaceOnUse">
-                  <rect class="spill-reveal-mask" x="0" y="0" width="640" height="0" />
+                  <rect class="spill-reveal-mask" x="0" y="154" width="640" height="0" />
                 </clipPath>
               </defs>
 
-              <g class="spill-liquid" clip-path="url(#spill-reveal-clip)">
-                <path
-                  class="spill-flow"
-                  d="M232 220 C228 248 246 273 235 305 C224 335 198 357 207 387 C216 416 243 437 234 466 C225 496 198 515 202 544 C206 573 229 596 218 625 C208 653 190 672 176 656 C160 638 177 612 165 589 C153 565 133 551 141 523 C148 496 174 478 164 450 C154 422 130 401 143 371 C155 344 181 326 171 296 C161 267 137 247 147 220 C158 191 182 181 178 154 C200 175 231 188 232 220 Z"
-                  data-expanded-d="M232 220 C240 252 265 276 255 306 C244 338 207 358 220 390 C233 423 270 444 252 476 C232 510 199 521 212 555 C225 588 263 608 243 644 C222 682 193 710 163 676 C132 641 161 610 139 583 C115 555 87 543 101 510 C114 477 151 466 135 435 C118 404 90 383 108 350 C126 317 164 301 151 269 C138 238 111 221 129 192 C148 162 185 152 183 124 C203 166 232 188 232 220 Z"
-                  fill="url(#coffee-stream)"
-                />
-                <path
-                  class="spill-flow-highlight"
-                  d="M190 254 C183 279 197 299 188 322 C179 345 160 365 168 386 C175 405 195 420 187 444 C180 467 159 482 164 505 C168 526 186 543 177 565"
-                  fill="none"
-                  stroke="#c28a59"
-                  stroke-linecap="round"
-                  stroke-width="5"
-                  opacity=".36"
-                />
-              </g>
+              <g transform="translate(-160 0)">
+                <g class="spill-liquid" clip-path="url(#spill-reveal-clip)">
+                  <path
+                    class="spill-flow"
+                    d="M232 220 C228 248 246 273 235 305 C224 335 198 357 207 387 C216 416 243 437 234 466 C225 496 198 515 202 544 C206 573 229 596 218 625 C208 653 190 672 176 656 C160 638 177 612 165 589 C153 565 133 551 141 523 C148 496 174 478 164 450 C154 422 130 401 143 371 C155 344 181 326 171 296 C161 267 137 247 147 220 C158 191 182 181 178 154 C200 175 231 188 232 220 Z"
+                    data-expanded-d="M232 220 C240 252 265 276 255 306 C244 338 207 358 220 390 C233 423 270 444 252 476 C232 510 199 521 212 555 C225 588 263 608 243 644 C222 682 193 710 163 676 C132 641 161 610 139 583 C115 555 87 543 101 510 C114 477 151 466 135 435 C118 404 90 383 108 350 C126 317 164 301 151 269 C138 238 111 221 129 192 C148 192 185 182 183 154 C203 196 232 218 232 220 Z"
+                    fill="url(#coffee-stream)"
+                  />
+                  <path
+                    class="spill-flow-highlight"
+                    d="M190 154 C183 179 197 199 188 222 C179 245 160 265 168 286 C175 305 195 320 187 344 C180 367 159 382 164 405 C168 426 186 443 177 465"
+                    fill="none"
+                    stroke="#c28a59"
+                    stroke-linecap="round"
+                    stroke-width="5"
+                    opacity=".36"
+                  />
+                </g>
 
-              <g class="spill-drops" fill="url(#coffee-stream)">
-                <path class="spill-drop" d="M126 327 C126 327 111 348 111 359 A15 15 0 1 0 141 359 C141 348 126 327 126 327Z" />
-                <path class="spill-drop" d="M256 402 C256 402 247 416 247 424 A10 10 0 1 0 267 424 C267 416 256 402 256 402Z" />
-                <path class="spill-drop" d="M117 487 C117 487 104 506 104 515 A13 13 0 1 0 130 515 C130 506 117 487 117 487Z" />
-                <path class="spill-drop" d="M240 548 C240 548 232 560 232 567 A9 9 0 1 0 250 567 C250 560 240 548 240 548Z" />
-              </g>
+                <g class="spill-drops" fill="url(#coffee-stream)">
+                  <path class="spill-drop" d="M126 327 C126 327 111 348 111 359 A15 15 0 1 0 141 359 C141 348 126 327 126 327Z" />
+                  <path class="spill-drop" d="M256 402 C256 402 247 416 247 424 A10 10 0 1 0 267 424 C267 416 256 402 256 402Z" />
+                  <path class="spill-drop" d="M117 487 C117 487 104 506 104 515 A13 13 0 1 0 130 515 C130 506 117 487 117 487Z" />
+                  <path class="spill-drop" d="M240 548 C240 548 232 560 232 567 A9 9 0 1 0 250 567 C250 560 240 548 240 548Z" />
+                </g>
 
-              <g transform="translate(0 -80)">
-                <path
-                  class="spill-pool"
-                  d="M78 686 C104 666 139 673 165 665 C195 656 216 664 235 672 C261 661 292 669 311 684 C286 702 250 706 216 704 C177 713 122 707 78 686Z"
-                  fill="url(#coffee-stream)"
-                  opacity="0"
-                />
-                <path
-                  class="spill-pool-glint"
-                  d="M117 686 C143 677 164 679 183 680"
-                  fill="none"
-                  stroke="#bd8654"
-                  stroke-linecap="round"
-                  stroke-width="3"
-                  opacity="0"
-                />
+                <g transform="translate(0 -80)">
+                  <path
+                    class="spill-pool"
+                    d="M78 686 C104 666 139 673 165 665 C195 656 216 664 235 672 C261 661 292 669 311 684 C286 702 250 706 216 704 C177 713 122 707 78 686Z"
+                    fill="url(#coffee-stream)"
+                    opacity="0"
+                  />
+                  <path
+                    class="spill-pool-glint"
+                    d="M117 686 C143 677 164 679 183 680"
+                    fill="none"
+                    stroke="#bd8654"
+                    stroke-linecap="round"
+                    stroke-width="3"
+                    opacity="0"
+                  />
+                </g>
               </g>
 
               <g class="spill-cup" filter="url(#cup-shadow)">
