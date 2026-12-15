@@ -44,6 +44,7 @@ if (!reducedMotion.matches) {
 
   const spillSection = document.querySelector(".coffee-spill");
   const spillCup = document.querySelector(".spill-cup");
+  const spillLiquid = document.querySelector(".spill-liquid");
   const spillFlow = document.querySelector(".spill-flow");
   const spillMask = document.querySelector(".spill-reveal-mask");
   const spillDrops = document.querySelectorAll(".spill-drop");
@@ -57,6 +58,7 @@ if (!reducedMotion.matches) {
   if (
     spillSection &&
     spillCup &&
+    spillLiquid &&
     spillFlow?.dataset.expandedD &&
     spillMask &&
     spillPool &&
@@ -84,6 +86,7 @@ if (!reducedMotion.matches) {
 
     spillTimeline
       .to(spillCup, { rotation: -17, y: -8, duration: 0.18, ease: "power2.out" }, 0)
+      .to(spillLiquid, { opacity: 1, duration: 0.08, ease: "none" }, 0.1)
       .to(spillMask, { attr: { height: 690 }, duration: 0.7, ease: "none" }, 0.14)
       .to(spillFlow, { attr: { d: spillFlow.dataset.expandedD }, duration: 0.62, ease: "none" }, 0.2)
       .fromTo(
