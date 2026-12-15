@@ -3,7 +3,7 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".main-nav");
 const year = document.querySelector("#year");
 const parallaxElements = document.querySelectorAll(
-  ".hero-image, .story-image, .interlude-image, .gallery-item img, .visit-photo img"
+  ".hero-image, .story-image, .interlude-image, .gallery-item img, .visit-photo img, .coffee-bean"
 );
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const coffeeSpill = document.querySelector(".coffee-spill");
@@ -15,11 +15,12 @@ const spillDrop = coffeeSpill?.querySelector(".spill-drop");
 
 const updateCoffeeSpill = () => {
   const progress = reducedMotion.matches ? 1 : Math.min(1, window.scrollY / 460);
-  const spillOffset = window.innerWidth <= 680 ? 230 : 180;
+  const spillOffset = window.innerWidth <= 680 ? 300 : 250;
 
-  spillRevealRect?.setAttribute("height", String(340 + 420 * progress));
+  spillRevealRect?.setAttribute("height", String(400 + 500 * progress));
   spillFlow?.setAttribute("transform", `translate(120 ${spillOffset})`);
   spillPuddleGroup?.setAttribute("transform", `translate(120 ${spillOffset})`);
+  spillDrop?.setAttribute("cy", String(526 + spillOffset));
   if (coffeeSpill) {
     coffeeSpill.style.setProperty("--spill-progress", progress.toFixed(3));
     coffeeSpill.style.setProperty("--puddle-opacity", progress > 0.72 ? "1" : "0");
@@ -71,7 +72,8 @@ if (!reducedMotion.matches && parallaxElements.length > 0) {
     parallaxElements.forEach((element) => {
       const bounds = element.getBoundingClientRect();
       const distanceFromCenter = bounds.top + bounds.height / 2 - viewportHeight / 2;
-      const offset = Math.max(-42, Math.min(42, -distanceFromCenter * movementScale));
+      const speed = Number(element.dataset.parallaxSpeed) || 1;
+      const offset = Math.max(-42, Math.min(42, -distanceFromCenter * movementScale * speed));
       element.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
     });
 
