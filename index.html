@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CoffeeVibes is a neighborhood coffee house for slow mornings, thoughtful coffee, and the moments in between."
+    />
+    <meta name="theme-color" content="#171411" />
+    <title>CoffeeVibes — A Moment. A Coffee. A Story.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="film-grain" aria-hidden="true"></div>
+    <header class="site-header" id="top">
+      <a class="brand" href="#top" aria-label="CoffeeVibes home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42" fill="none">
+            <path d="M10 15h20l-2 17H12l-2-17Z" />
+            <path d="M30 19h2.5a4.5 4.5 0 0 1 0 9H29" />
+            <path d="M15 10c-1.6-2 1.6-2.7 0-5M21 10c-1.6-2 1.6-2.7 0-5M27 10c-1.6-2 1.6-2.7 0-5" />
+          </svg>
+        </span>
+        <span class="brand-name">Coffee Vibes</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-current" href="#menu">Menu</a>
+        <a href="#story">Our Story</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Contact</a>
+      </nav>
+      <a class="header-cta" href="#visit">Visit Us <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow hero-eyebrow"><span></span> Good coffee. Good mood.</p>
+          <h1 id="hero-title">Coffee <em>Vibes</em></h1>
+          <p class="hero-copy">
+            A cozy space for coffee lovers, dreamers and all who crave a little more warmth.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#menu">Explore Our Menu <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <a class="scroll-cue" href="#story"><i></i><span>Scroll Down</span></a>
+        </div>
+      </section>
+
+      <section class="story section-pad" id="story">
+        <div class="story-image-wrap reveal">
+          <img
+            class="story-image"
+            src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=85"
+            alt="Fresh espresso being prepared at the café bar"
+            loading="lazy"
+          />
+          <span class="image-caption">A little corner of calm</span>
+          <span class="image-index">01 <span>/</span> 04</span>
+        </div>
+        <div class="story-copy reveal">
+          <p class="eyebrow"><span></span> Our Story</p>
+          <h2>More than just<br />a cup of <em>coffee.</em></h2>
+          <p>
+            At Coffee Vibes, we believe coffee is more than a drink — it’s a feeling. From carefully
+            sourced beans to the perfect brew, every cup is made for you to slow down and savor.
+          </p>
+          <a class="underlined-link" href="#visit">Pull up a chair <span aria-hidden="true">↗</span></a>
+          <div class="story-signoff">Sip. Relax. Repeat.</div>
+        </div>
+      </section>
+
+      <section class="menu-section section-pad" id="menu">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span></span> Made with intention</p>
+            <h2>A few of our<br /><em>favorite things.</em></h2>
+          </div>
+          <p class="section-aside">Good coffee doesn’t need a long introduction.<br />But we’ll give it one anyway.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card reveal">
+            <div class="menu-photo">
+              <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=85" alt="Freshly pulled espresso in a ceramic cup" loading="lazy" />
+              <span class="menu-number">01</span>
+              <span class="menu-price">₹180</span>
+            </div>
+            <div class="menu-info"><div><h3>Signature Espresso</h3><p>Dark chocolate · Orange · Honey</p></div><span class="menu-arrow">↗</span></div>
+          </article>
+          <article class="menu-card reveal">
+            <div class="menu-photo">
+              <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85" alt="Velvety latte finished with delicate latte art" loading="lazy" />
+              <span class="menu-number">02</span>
+              <span class="menu-price">₹260</span>
+            </div>
+            <div class="menu-info"><div><h3>Caramel Cloud</h3><p>House caramel · Silky oat milk</p></div><span class="menu-arrow">↗</span></div>
+          </article>
+          <article class="menu-card reveal">
+            <div class="menu-photo">
+              <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" alt="Iced coffee with milk over ice" loading="lazy" />
+              <span class="menu-number">03</span>
+              <span class="menu-price">₹280</span>
+            </div>
+            <div class="menu-info"><div><h3>Slow Day Cold Brew</h3><p>18-hour steep · Cocoa · Citrus</p></div><span class="menu-arrow">↗</span></div>
+          </article>
+          <article class="menu-card reveal">
+            <div class="menu-photo">
+              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85" alt="Creamy Spanish latte served in a glass" loading="lazy" />
+              <span class="menu-number">04</span>
+              <span class="menu-price">₹290</span>
+            </div>
+            <div class="menu-info"><div><h3>Spanish Latte</h3><p>Double espresso · Sweet milk · Sea salt</p></div><span class="menu-arrow">↗</span></div>
+          </article>
+          <article class="menu-card reveal">
+            <div class="menu-photo">
+              <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=85" alt="Cappuccino with a dusting of cocoa" loading="lazy" />
+              <span class="menu-number">05</span>
+              <span class="menu-price">₹240</span>
+            </div>
+            <div class="menu-info"><div><h3>Classic Cappuccino</h3><p>Our house blend · Silky foam · Cocoa</p></div><span class="menu-arrow">↗</span></div>
+          </article>
+          <article class="menu-card reveal">
+            <div class="menu-photo">
+              <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=85" alt="A barista's freshly prepared coffee special" loading="lazy" />
+              <span class="menu-number">06</span>
+              <span class="menu-price">₹320</span>
+            </div>
+            <div class="menu-info"><div><h3>Café Special</h3><p>A little seasonal magic, made fresh</p></div><span class="menu-arrow">↗</span></div>
+          </article>
+        </div>
+        <a class="full-menu-link" href="#visit">There’s more on the menu <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="interlude" aria-label="CoffeeVibes philosophy">
+        <div class="interlude-image" aria-hidden="true"></div>
+        <div class="interlude-overlay"></div>
+        <div class="interlude-content reveal">
+          <p class="eyebrow"><span></span> A small reminder</p>
+          <p class="interlude-quote">“You don’t have to<br />be <em>going somewhere</em><br />to enjoy the view.”</p>
+          <span class="interlude-credit">Take the long way. Stay a little longer.</span>
+        </div>
+        <span class="interlude-side" aria-hidden="true">THE ART OF TAKING YOUR TIME</span>
+      </section>
+
+      <section class="gallery-section section-pad" id="gallery">
+        <div class="section-heading gallery-heading reveal">
+          <div>
+            <p class="eyebrow"><span></span> Little moments, lately</p>
+            <h2>A day in the<br /><em>neighborhood.</em></h2>
+          </div>
+          <a class="underlined-link gallery-follow" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Follow along <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item gallery-tall reveal">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85" alt="A freshly brewed cup of coffee on the counter" loading="lazy" />
+            <figcaption><span>01</span> The first pour</figcaption>
+          </figure>
+          <figure class="gallery-item gallery-wide reveal">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=85" alt="Barista preparing espresso behind the café counter" loading="lazy" />
+            <figcaption><span>02</span> Behind the bar</figcaption>
+          </figure>
+          <figure class="gallery-item gallery-small reveal">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85" alt="Inviting café interior with warm wooden details" loading="lazy" />
+            <figcaption><span>03</span> Your usual spot</figcaption>
+          </figure>
+          <figure class="gallery-item gallery-small gallery-offset reveal">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85" alt="Coffee and pastry on a sunlit café table" loading="lazy" />
+            <figcaption><span>04</span> Something sweet</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="visit-section section-pad" id="visit">
+        <div class="visit-top reveal">
+          <div>
+            <p class="eyebrow"><span></span> The door is always open</p>
+            <h2>Come as<br />you <em>are.</em></h2>
+          </div>
+          <p class="visit-note">For your morning ritual, your afternoon reset,<br />or absolutely no reason at all.</p>
+        </div>
+        <div class="visit-grid">
+          <div class="visit-photo reveal">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85" alt="A barista making coffee in the warm CoffeeVibes café" loading="lazy" />
+            <span class="visit-photo-tag">A seat saved for you</span>
+          </div>
+          <div class="visit-details reveal">
+            <div class="detail-block">
+              <span class="detail-label">Find your way</span>
+              <p>12, Church Street<br />Ashok Nagar, Bengaluru<br />Karnataka 560001</p>
+              <a class="underlined-link" href="https://maps.google.com/?q=Church+Street+Bengaluru" target="_blank" rel="noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">When the lights are on</span>
+              <p>Monday — Sunday<br />8:00 am — 9:00 pm</p>
+              <span class="detail-note"><span class="status-dot"></span> Brewing something right now</span>
+            </div>
+            <div class="detail-block contact-block">
+              <span class="detail-label">Say hello</span>
+              <a href="tel:+918012345678">+91 80 1234 5678</a>
+              <a href="mailto:hello@coffeevibes.cafe">hello@coffeevibes.cafe</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#top" aria-label="CoffeeVibes home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42" fill="none"><path d="M10 15h20l-2 17H12l-2-17Z" /><path d="M30 19h2.5a4.5 4.5 0 0 1 0 9H29" /><path d="M15 10c-1.6-2 1.6-2.7 0-5M21 10c-1.6-2 1.6-2.7 0-5M27 10c-1.6-2 1.6-2.7 0-5" /></svg>
+        </span>
+        <span class="brand-name">Coffee Vibes</span>
+      </a>
+      <p>Leave a little lighter than you came.</p>
+      <div class="footer-right">
+        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
+        <span>© <span id="year">2026</span> CoffeeVibes</span>
+      </div>
+    </footer>
+  </body>
+</html>
