@@ -49,28 +49,48 @@ if (!reducedMotion.matches) {
 
   const spillSection = document.querySelector(".coffee-spill");
   const spillCup = document.querySelector(".spill-cup");
+  const spillFlow = document.querySelector(".spill-flow");
   const spillMask = document.querySelector(".spill-reveal-mask");
   const spillDrops = document.querySelectorAll(".spill-drop");
   const spillPool = document.querySelector(".spill-pool");
   const spillPoolGlint = document.querySelector(".spill-pool-glint");
   const spillCopy = document.querySelector(".spill-copy");
+  const spillStage = document.querySelector(".spill-stage");
+  const spillCurtain = document.querySelector(".spill-curtain");
+  const spillIndex = document.querySelector(".spill-index");
 
-  if (spillSection && spillCup && spillMask && spillPool && spillPoolGlint && spillCopy) {
+  if (
+    spillSection &&
+    spillCup &&
+    spillFlow?.dataset.expandedD &&
+    spillMask &&
+    spillPool &&
+    spillPoolGlint &&
+    spillCopy &&
+    spillStage &&
+    spillCurtain &&
+    spillIndex
+  ) {
     const spillTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: spillSection,
         start: "top top",
-        end: () => `+=${Math.round(window.innerHeight * (window.innerWidth <= 680 ? 1.1 : 1.35))}`,
+        end: () => {
+          const anchorOffset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+          return `+=${Math.max(1, spillSection.offsetHeight - anchorOffset)}`;
+        },
         scrub: 1,
         pin: true,
+        pinSpacing: false,
         anticipatePin: 1,
         invalidateOnRefresh: true,
       },
     });
 
     spillTimeline
-      .to(spillCup, { rotation: -12, y: -8, duration: 0.18, ease: "power2.out" }, 0)
+      .to(spillCup, { rotation: -17, y: -8, duration: 0.18, ease: "power2.out" }, 0)
       .to(spillMask, { attr: { height: 690 }, duration: 0.7, ease: "none" }, 0.14)
+      .to(spillFlow, { attr: { d: spillFlow.dataset.expandedD }, duration: 0.62, ease: "none" }, 0.2)
       .fromTo(
         spillDrops,
         { y: -16, opacity: 0 },
@@ -84,7 +104,15 @@ if (!reducedMotion.matches) {
         0.72
       )
       .to(spillPoolGlint, { opacity: 0.56, duration: 0.12 }, 0.83)
-      .to(spillCopy, { y: -18, opacity: 0.45, duration: 0.18, ease: "power1.out" }, 0.78);
+      .to(spillCopy, { y: -18, autoAlpha: 0, duration: 0.16, ease: "power1.out" }, 0.79)
+      .to(spillIndex, { autoAlpha: 0, duration: 0.12 }, 0.82)
+      .fromTo(
+        spillCurtain,
+        { y: 900, autoAlpha: 0 },
+        { y: -900, autoAlpha: 1, duration: 0.32, ease: "none" },
+        0.68
+      )
+      .to(spillStage, { autoAlpha: 0, duration: 0.16, ease: "none" }, 0.84);
   }
 
   window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
