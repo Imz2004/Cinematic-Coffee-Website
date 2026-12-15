@@ -47,6 +47,46 @@ if (!reducedMotion.matches) {
     scrollTrigger: { trigger: ".visit-section", start: "top bottom", end: "bottom top", scrub: true },
   });
 
+  const spillSection = document.querySelector(".coffee-spill");
+  const spillCup = document.querySelector(".spill-cup");
+  const spillMask = document.querySelector(".spill-reveal-mask");
+  const spillDrops = document.querySelectorAll(".spill-drop");
+  const spillPool = document.querySelector(".spill-pool");
+  const spillPoolGlint = document.querySelector(".spill-pool-glint");
+  const spillCopy = document.querySelector(".spill-copy");
+
+  if (spillSection && spillCup && spillMask && spillPool && spillPoolGlint && spillCopy) {
+    const spillTimeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: spillSection,
+        start: "top top",
+        end: () => `+=${Math.round(window.innerHeight * (window.innerWidth <= 680 ? 1.1 : 1.35))}`,
+        scrub: 1,
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    spillTimeline
+      .to(spillCup, { rotation: -12, y: -8, duration: 0.18, ease: "power2.out" }, 0)
+      .to(spillMask, { attr: { height: 690 }, duration: 0.7, ease: "none" }, 0.14)
+      .fromTo(
+        spillDrops,
+        { y: -16, opacity: 0 },
+        { y: 30, opacity: 0.88, duration: 0.28, stagger: 0.08, ease: "none" },
+        0.38
+      )
+      .fromTo(
+        spillPool,
+        { scaleX: 0.35, opacity: 0, transformOrigin: "50% 50%" },
+        { scaleX: 1, opacity: 0.92, duration: 0.24, ease: "power1.out" },
+        0.72
+      )
+      .to(spillPoolGlint, { opacity: 0.56, duration: 0.12 }, 0.83)
+      .to(spillCopy, { y: -18, opacity: 0.45, duration: 0.18, ease: "power1.out" }, 0.78);
+  }
+
   window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
 }
 

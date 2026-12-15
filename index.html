@@ -66,6 +66,127 @@
         </div>
       </section>
 
+      <section class="coffee-spill" aria-labelledby="spill-title">
+        <div class="spill-stage" aria-hidden="true">
+          <div class="spill-art">
+            <svg class="spill-illustration" viewBox="0 0 640 740" role="presentation">
+              <defs>
+                <linearGradient id="cup-glaze" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f2e5d4" />
+                  <stop offset=".48" stop-color="#d5b99d" />
+                  <stop offset="1" stop-color="#8f6a50" />
+                </linearGradient>
+                <linearGradient id="cup-handle" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e7d4be" />
+                  <stop offset="1" stop-color="#987256" />
+                </linearGradient>
+                <linearGradient id="coffee-gloss" x1="0" y1="0" x2=".8" y2="1">
+                  <stop offset="0" stop-color="#9a5d34" />
+                  <stop offset=".42" stop-color="#5a2e19" />
+                  <stop offset="1" stop-color="#2a160f" />
+                </linearGradient>
+                <linearGradient id="coffee-stream" x1="0" y1="0" x2="1" y2=".2">
+                  <stop offset="0" stop-color="#3b1d12" />
+                  <stop offset=".46" stop-color="#714023" />
+                  <stop offset="1" stop-color="#29140e" />
+                </linearGradient>
+                <filter id="cup-shadow" x="-.4" y="-.3" width="1.8" height="1.8">
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="13" />
+                  <feOffset dy="16" />
+                  <feComponentTransfer>
+                    <feFuncA type="linear" slope=".4" />
+                  </feComponentTransfer>
+                  <feMerge>
+                    <feMergeNode />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <clipPath id="spill-reveal-clip" clipPathUnits="userSpaceOnUse">
+                  <rect class="spill-reveal-mask" x="0" y="0" width="640" height="0" />
+                </clipPath>
+              </defs>
+
+              <g class="spill-liquid" clip-path="url(#spill-reveal-clip)">
+                <path
+                  class="spill-flow"
+                  d="M232 220 C228 248 246 273 235 305 C224 335 198 357 207 387 C216 416 243 437 234 466 C225 496 198 515 202 544 C206 573 229 596 218 625 C208 653 190 672 176 656 C160 638 177 612 165 589 C153 565 133 551 141 523 C148 496 174 478 164 450 C154 422 130 401 143 371 C155 344 181 326 171 296 C161 267 137 247 147 220 C158 191 182 181 178 154 C200 175 231 188 232 220 Z"
+                  fill="url(#coffee-stream)"
+                />
+                <path
+                  class="spill-flow-highlight"
+                  d="M190 254 C183 279 197 299 188 322 C179 345 160 365 168 386 C175 405 195 420 187 444 C180 467 159 482 164 505 C168 526 186 543 177 565"
+                  fill="none"
+                  stroke="#c28a59"
+                  stroke-linecap="round"
+                  stroke-width="5"
+                  opacity=".36"
+                />
+              </g>
+
+              <g class="spill-drops" fill="url(#coffee-stream)">
+                <path class="spill-drop" d="M126 327 C126 327 111 348 111 359 A15 15 0 1 0 141 359 C141 348 126 327 126 327Z" />
+                <path class="spill-drop" d="M256 402 C256 402 247 416 247 424 A10 10 0 1 0 267 424 C267 416 256 402 256 402Z" />
+                <path class="spill-drop" d="M117 487 C117 487 104 506 104 515 A13 13 0 1 0 130 515 C130 506 117 487 117 487Z" />
+                <path class="spill-drop" d="M240 548 C240 548 232 560 232 567 A9 9 0 1 0 250 567 C250 560 240 548 240 548Z" />
+              </g>
+
+              <path
+                class="spill-pool"
+                d="M78 686 C104 666 139 673 165 665 C195 656 216 664 235 672 C261 661 292 669 311 684 C286 702 250 706 216 704 C177 713 122 707 78 686Z"
+                fill="url(#coffee-stream)"
+                opacity="0"
+              />
+              <path
+                class="spill-pool-glint"
+                d="M117 686 C143 677 164 679 183 680"
+                fill="none"
+                stroke="#bd8654"
+                stroke-linecap="round"
+                stroke-width="3"
+                opacity="0"
+              />
+
+              <g class="spill-cup" filter="url(#cup-shadow)">
+                <ellipse cx="198" cy="467" rx="162" ry="25" fill="#c6a98a" />
+                <ellipse cx="198" cy="460" rx="147" ry="19" fill="#ead7c0" />
+                <path
+                  d="M305 174 H342 A46 46 0 0 1 342 266 H304"
+                  fill="none"
+                  stroke="url(#cup-handle)"
+                  stroke-linecap="round"
+                  stroke-width="29"
+                />
+                <path
+                  d="M310 187 H338 A32 32 0 0 1 338 253 H307"
+                  fill="none"
+                  stroke="#302018"
+                  stroke-linecap="round"
+                  stroke-width="10"
+                  opacity=".66"
+                />
+                <path
+                  d="M56 108 H324 L296 389 C291 439 256 466 190 466 C124 466 89 439 84 389 L56 108Z"
+                  fill="url(#cup-glaze)"
+                  stroke="#f0ddc7"
+                  stroke-width="5"
+                />
+                <path d="M74 144 C83 253 91 341 105 391" fill="none" stroke="#fff4e5" stroke-linecap="round" stroke-width="8" opacity=".34" />
+                <ellipse cx="190" cy="108" rx="134" ry="25" fill="#f3e5d3" />
+                <ellipse cx="190" cy="108" rx="118" ry="16" fill="url(#coffee-gloss)" />
+                <path d="M106 103 C139 94 174 94 202 99" fill="none" stroke="#c28a59" stroke-linecap="round" stroke-width="3" opacity=".66" />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="spill-copy">
+          <p class="eyebrow"><span></span> A little coffee for the road</p>
+          <h2 id="spill-title">Let the good<br />things <em>spill.</em></h2>
+          <p>Take a breath. Follow the pour. There’s always time for one more moment.</p>
+          <span class="spill-scroll-note"><span></span> Scroll to pour</span>
+        </div>
+        <span class="spill-index" aria-hidden="true">A MOMENT BETWEEN SIPS <span>—</span> 02</span>
+      </section>
+
       <section class="story section-pad" id="story">
         <div class="story-image-wrap reveal">
           <img
