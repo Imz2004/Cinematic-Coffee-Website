@@ -49,6 +49,15 @@ if (!reducedMotion.matches) {
       scrollTrigger: { trigger: ".interlude", start: "top bottom", end: "bottom top", scrub: true },
     }
   );
+  gsap.fromTo(
+    ".gallery-title-parallax",
+    { yPercent: 24 },
+    {
+      yPercent: -24,
+      ease: "none",
+      scrollTrigger: { trigger: "#gallery", start: "top bottom", end: "bottom top", scrub: true },
+    }
+  );
   gsap.to(".visit-photo img", {
     yPercent: 8,
     ease: "none",
