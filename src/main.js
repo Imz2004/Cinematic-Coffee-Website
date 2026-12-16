@@ -31,11 +31,24 @@ if (!reducedMotion.matches) {
     ease: "none",
     scrollTrigger: { trigger: "#story", start: "top bottom", end: "bottom top", scrub: true },
   });
-  gsap.to(".interlude-image", {
-    yPercent: 12,
-    ease: "none",
-    scrollTrigger: { trigger: ".interlude", start: "top bottom", end: "bottom top", scrub: true },
-  });
+  gsap.fromTo(
+    ".interlude-image",
+    { yPercent: -15 },
+    {
+      yPercent: 15,
+      ease: "none",
+      scrollTrigger: { trigger: ".interlude", start: "top bottom", end: "bottom top", scrub: true },
+    }
+  );
+  gsap.fromTo(
+    ".interlude-copy-parallax",
+    { yPercent: 12 },
+    {
+      yPercent: -12,
+      ease: "none",
+      scrollTrigger: { trigger: ".interlude", start: "top bottom", end: "bottom top", scrub: true },
+    }
+  );
   gsap.to(".visit-photo img", {
     yPercent: 8,
     ease: "none",

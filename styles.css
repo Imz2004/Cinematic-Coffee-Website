@@ -148,8 +148,9 @@ h1 em, h2 em { color: var(--copper); font-weight: 400; }
 .full-menu-link span { color: var(--copper); font-size: 14px; }
 
 .interlude { position: relative; display: grid; min-height: 520px; place-items: center; overflow: hidden; text-align: center; }
-.interlude-image { position: absolute; inset: 0; scale: 1.03; background: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2000&q=85") center 47% / cover; filter: brightness(.46); }
+.interlude-image { position: absolute; inset: -22% 0; scale: 1.03; background: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2000&q=85") center 47% / cover; filter: brightness(.46); }
 .interlude-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,20,17,.44), rgba(23,20,17,.16), rgba(23,20,17,.44)), linear-gradient(0deg, rgba(23,20,17,.36), transparent 40%, rgba(23,20,17,.22)); }
+.interlude-copy-parallax { position: relative; }
 .interlude-content { position: relative; z-index: 1; padding: 72px 20px; }
 .interlude-content .eyebrow { justify-content: center; }
 .interlude-quote { margin: 30px 0 22px; font: 400 clamp(38px, 5.2vw, 68px)/1.12 var(--serif); letter-spacing: -1.6px; }
