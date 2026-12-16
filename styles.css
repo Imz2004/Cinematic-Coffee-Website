@@ -18,7 +18,12 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: auto; scroll-padding-top: 84px; }
+html { scroll-behavior: auto; scroll-padding-top: 84px; scrollbar-color: #80502f var(--ink-soft); scrollbar-width: thin; }
+html.is-scrolling { scrollbar-color: #e0ad5d var(--ink-soft); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--ink-soft); }
+::-webkit-scrollbar-thumb { border: 2px solid var(--ink-soft); border-radius: 999px; background: #80502f; transition: background-color .2s ease; }
+html.is-scrolling::-webkit-scrollbar-thumb { background: #e0ad5d; }
 body { margin: 0; background: var(--ink); color: var(--cream); font-family: var(--sans); font-size: 14px; -webkit-font-smoothing: antialiased; }
 body.menu-open { overflow: hidden; }
 a { color: inherit; text-decoration: none; }

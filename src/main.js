@@ -16,8 +16,18 @@ const updateHeader = () => {
   header.classList.toggle("scrolled", window.scrollY > 24);
 };
 
+let scrollActivityTimeout;
+const highlightScrollbar = () => {
+  document.documentElement.classList.add("is-scrolling");
+  window.clearTimeout(scrollActivityTimeout);
+  scrollActivityTimeout = window.setTimeout(() => {
+    document.documentElement.classList.remove("is-scrolling");
+  }, 240);
+};
+
 updateHeader();
 window.addEventListener("scroll", updateHeader, { passive: true });
+window.addEventListener("scroll", highlightScrollbar, { passive: true });
 
 let lenis;
 if (!reducedMotion.matches) {
